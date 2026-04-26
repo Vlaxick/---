@@ -1,0 +1,132 @@
+/* style.css */
+body {
+    background-color: #ffeef8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    overflow: hidden; /* Щоб сітка котиків не створювала скрол */
+    color: #ff4d8d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.main-header {
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 20px 0;
+    text-shadow: 2px 2px #fff;
+    z-index: 10; /* Щоб заголовок був поверх сітки */
+}
+
+/* Сітка котиків (background) */
+.cat-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 5px;
+    padding: 10px;
+    z-index: 1; /* Глибина фону */
+    opacity: 0.8; /* Легка прозорість для м'якості */
+}
+
+.cat-grid img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Панель з питанням */
+.question-panel {
+    background-color: rgba(255, 255, 255, 0.7); /* Прозора біла панель (frosted glass) */
+    backdrop-filter: blur(10px); /* Ефект розмиття фону */
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 20; /* Поверх всього */
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.question-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Кнопка Так */
+.btn-yes {
+    display: inline-block;
+    background-color: #ff4d8d;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+    animation: glow 1.5s infinite alternate; /* Ефект сяйва */
+    position: relative;
+}
+
+.btn-yes:hover {
+    transform: scale(1.05);
+}
+
+.effect-tag {
+    font-size: 0.8rem;
+    position: absolute;
+    bottom: -15px;
+    right: 5px;
+    background-color: #fff;
+    color: #ff4d8d;
+    padding: 2px 5px;
+    border-radius: 5px;
+    border: 1px solid #ff4d8d;
+}
+
+/* Кнопка Ні */
+.btn-no {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: normal;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* Анімація сяйва Так */
+@keyframes glow {
+    from {
+        box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+    }
+    to {
+        box-shadow: 0 5px 30px rgba(255, 77, 141, 0.8), 0 0 10px #ff4d8d;
+    }
+}
+
+.footer {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    z-index: 10;
+}
